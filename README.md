@@ -1,4 +1,4 @@
-# tri-layer-memory
+# Three layers of agent memory
 
 A tiny, dependency-light demonstration of why agent memory should be built from
 **three complementary stores** instead of a single vector database, and how the
@@ -61,18 +61,7 @@ actually reason about the answer.
 
 ## How the pieces fit
 
-```mermaid
-flowchart TD
-    F[New fact] --> E[Extract entities + relations]
-    E --> R[Relational store: provenance]
-    E --> V[Vector store: embedding]
-    E --> G[Graph store: entity edges]
-    Q[Query] --> S[Similarity search seeds]
-    S --> V
-    S --> W[2-hop graph walk]
-    W --> G
-    W --> A[Merged context: seeds + bridge facts]
-```
+![Three layers of agent memory · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
